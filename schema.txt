@@ -1,0 +1,96 @@
+=================================================================================================================
+=================================================================================================================
+
+Ebird data till January 2026
+159,467,681 = 159.4 millions sampling events
+2,104,832,266 = 2104 millions or 2 billion bird species found
+
+=================================================================================================================
+=================================================================================================================
+
+There are three tables in total in the db made in duckdb named ebird.duckdb (placed inside the db folder)
+==>         Table name: Number of columns in them
+            checklists: 32 columns
+            species: 8 columns
+            observations: 12 columns
+            TOTAL: 52 columns
+
+==>         Table Relations:
+            checklists.sampling_event_id  -> observations.sampling_event_id
+            species.species_id            -> observations.species_id
+
+sampling_event_id and species_id = join key 
+
+
+Conceptually:
+            checklists  (one checklist)
+                |
+                | sampling_event_id
+                v
+            observations (many species observations per checklist)
+                |
+                | species_id
+                v
+            species (species metadata)
+
+
+=================================================================================================================
+=================================================================================================================
+
+==> Columns in checklists table:
+                    sampling_event_id
+                    observer_id
+                    country
+                    country_code
+                    state
+                    state_code
+                    county
+                    county_code
+                    iba_code
+                    bcr_code
+                    usfws_code
+                    atlas_block
+                    locality
+                    locality_id
+                    locality_type
+                    latitude
+                    longitude
+                    observation_date
+                    time_observations_started
+                    observation_type
+                    protocol_name
+                    protocol_code
+                    project_names
+                    project_identifiers
+                    duration_minutes
+                    effort_distance_km
+                    effort_area_ha
+                    number_observers
+                    all_species_reported
+                    group_identifier
+                    checklist_comments
+                    last_edited_date
+
+==> Columns in species table:
+                    species_id
+                    common_name
+                    scientific_name
+                    taxonomic_order
+                    category
+                    subspecies_common_name
+                    subspecies_scientific_name
+                    exotic_code
+
+==> Columns in observations table:
+                    sampling_event_id
+                    species_id
+                    global_unique_id
+                    observation_count
+                    breeding_code
+                    breeding_category
+                    behavior_code
+                    age_sex
+                    approved
+                    reviewed
+                    has_media
+                    species_comments
